@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sindh Board past-paper study analyzer for Classes 9 to 12.">
+<title>AI Past Paper Analyzer | Sindh Board</title>
+<style>
+:root{--bg:#07111f;--panel:#101e30;--line:#24364c;--muted:#9aacc0;--text:#edf5ff;--teal:#39d6c2;--blue:#78a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#15344a 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,Arial,sans-serif}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 20px}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--teal)}.tag{color:var(--muted);font-size:13px}.hero{padding:55px 0 32px;max-width:760px}.eyebrow{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}p{color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr);gap:20px}.panel{background:linear-gradient(160deg,#13243a,#0d1929);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 16px 45px #0003}.panel h2{margin:0 0 6px;font-size:21px}.field{margin-top:18px}label{display:block;font-weight:650;margin-bottom:7px}select{width:100%;padding:13px 14px;background:#091626;color:var(--text);border:1px solid #344b65;border-radius:10px;font:inherit}button{margin-top:22px;width:100%;padding:14px;border:0;border-radius:10px;background:var(--teal);color:#06201f;font-weight:800;font-size:15px;cursor:pointer}button:hover{filter:brightness(1.06)}.result{min-height:230px;display:flex;flex-direction:column;justify-content:center}.status{display:inline-block;width:max-content;background:#2a2414;color:#ffd77c;border:1px solid #655126;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}.note{background:#0a1727;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:15px;font-size:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.step{background:#0b1929;border:1px solid var(--line);padding:15px;border-radius:12px}.step b{display:block;color:var(--teal);margin-bottom:4px}.foot{padding:35px 0 15px;color:var(--muted);font-size:13px;text-align:center}@media(max-width:760px){.layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.wrap{padding:18px}.hero{padding:38px 0 24px}.panel{padding:19px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">AI <span>PAST PAPER</span> ANALYZER</div><div class="tag">SINDH BOARD · CLASSES 9–12</div></header>
+<section class="hero"><div class="eyebrow">Study smarter with verified sources</div><h1>Find important questions. <span style="color:var(--teal)">Know the evidence.</span></h1><p>Choose your class, subject and chapter to prepare a focused study report from collected Sindh Board papers and textbooks.</p></section>
+<section class="layout">
+<div class="panel"><h2>Build your study report</h2><p>Select your syllabus details below.</p>
+<div class="field"><label for="class">Class</label><select id="class"><option value="">Select class</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
+<div class="field"><label for="subject">Subject</label><select id="subject"><option value="">Select class first</option></select></div>
+<div class="field"><label for="chapter">Chapter</label><select id="chapter"><option value="All chapters">All chapters</option></select></div>
+<div class="field"><label for="mode">Study source</label><select id="mode"><option value="Verified past-paper analysis">Verified past-paper analysis</option><option value="Textbook study questions">Textbook study questions</option></select></div>
+<button id="analyze">Prepare study report</button>
+</div>
+<div class="panel result" aria-live="polite"><span class="status">BACKEND NOT CONNECTED</span><h2 id="resultTitle">Your report will appear here</h2><p id="resultText">This website interface is ready. The verified paper archive, OCR and analysis service still need to be connected before real results can be shown.</p><div class="note">We will not invent exam years, repeated-question counts or questions. If a paper is not available, the report must clearly say so.</div></div>
+</section>
+<section class="steps"><div class="step"><b>01 · Select</b>Choose class, subject and chapter.</div><div class="step"><b>02 · Compare</b>Read collected papers and textbook sources.</div><div class="step"><b>03 · Review</b>See supported questions, years and source references.</div></section>
+<footer class="foot">Created by hassanain rada · Sindh Board study project</footer>
+</main>
+<script>
+const subjects={
+"Class 9":["English","Urdu","Sindhi","Mathematics","Physics","Chemistry","Biology","Computer Science","Pakistan Studies","Islamiat"],
+"Class 10":["English","Urdu","Sindhi","Mathematics","Physics","Chemistry","Biology","Computer Science","Pakistan Studies","Islamiat"],
+"Class 11":["English","Urdu","Sindhi","Mathematics","Physics","Chemistry","Biology","Computer Science"],
+"Class 12":["English","Urdu","Sindhi","Mathematics","Physics","Chemistry","Biology","Computer Science"]
+};
+const cls=document.querySelector("#class"), sub=document.querySelector("#subject"), chapter=document.querySelector("#chapter");
+cls.addEventListener("change",()=>{sub.innerHTML='<option value="">Select subject</option>'+(subjects[cls.value]||[]).map(x=>'<option>'+x+'</option>').join("");});
+document.querySelector("#analyze").addEventListener("click",()=>{
+ const c=cls.value,s=sub.value,ch=chapter.value,m=document.querySelector("#mode").value;
+ document.querySelector("#resultTitle").textContent=c&&s?"Selection received":"Complete your selection";
+ document.querySelector("#resultText").textContent=c&&s?c+" · "+s+" · "+ch+" · "+m+". The analysis engine is not connected yet, so no exam questions or years can be verified at this stage.":"Please select a class and subject first.";
+});
+</script></body></html>
