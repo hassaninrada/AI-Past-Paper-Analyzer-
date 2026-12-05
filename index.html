@@ -160,7 +160,7 @@ $("analyze").onclick=async()=>{
  const btn=$("analyze");btn.disabled=true;btn.textContent="Building your report…";$("results").innerHTML="";$("notice").textContent="Loading verified question records…";
  try{
   const d=await post({class_level:level,subject,chapter:$("chapter").value,mode:"past"});
-  $("sourceCount").textContent=(d.source_count||0)+" VERIFIED SOURCES";
+  $("sourceCount").textContent=d.questions.length+" VERIFIED QUESTIONS";
   $("title").textContent="Class "+level+" · "+subject;
   $("notice").textContent=d.notice||"";
   if(!d.questions.length){$("results").innerHTML='<div class="empty"><div class="emptyicon">⌕</div><strong>No matching questions found</strong>No verified questions are available for this selection yet.</div>';return;}
