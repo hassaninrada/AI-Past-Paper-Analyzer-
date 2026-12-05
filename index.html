@@ -15,6 +15,27 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const sb=createClient("https://pnaefpuwfyvnazvjhxfb.supabase.co","sb_publishable_gdqkfF8jYe9t2-1NpzijQw_Dk5VD0BT");
 const $=id=>document.getElementById(id);
 const root=$("pdfLibrary");
+const chapterSelect=$("chapter");
+async function loadChapters(){
+ const classLevel=Number($("class").value), subject=$("subject").value;
+ chapterSelect.innerHTML='<option value="All chapters">All chapters</option>';
+ if(!classLevel||!subject){return;}
+ const {data,error}=await sb.from("textbook_chapters")
+   .select("chapter_number,chapter_title,textbook_title,edition,syllabus_year")
+   .eq("class_level",classLevel).eq("subject",subject).eq("verified",true)
+   .order("chapter_number",{ascending:true});
+ if(error){chapterSelect.innerHTML='<option value="All chapters">All chapters</option><option value="">Chapter list unavailable</option>';return;}
+ if(!data?.length){chapterSelect.innerHTML='<option value="All chapters">All chapters</option><option value="">No verified textbook chapters indexed yet</option>';return;}
+ for(const ch of data){
+  const opt=document.createElement("option");
+  opt.value=ch.chapter_title;
+  opt.textContent=(ch.chapter_number?("Chapter "+ch.chapter_number+" — "):"")+ch.chapter_title;
+  chapterSelect.append(opt);
+ }
+}
+$("class").addEventListener("change",loadChapters);
+$("subject").addEventListener("change",loadChapters);
+
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let documents=[];
 function renderLibrary(){
