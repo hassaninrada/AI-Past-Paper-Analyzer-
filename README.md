@@ -1,22 +1,30 @@
 # AI Past Paper Analyzer — Sindh Board
 
-A responsive front-end starter for Classes 9–12. Branding: **Created by hassanain rada**.
+Responsive multi-class frontend and Supabase Edge Function for Classes 9–12. Branding: **Created by hassanain rada**.
 
-## Current status
-- Responsive selection interface for class, subject, chapter and study mode.
-- No fabricated questions, repetition counts or exam years.
-- **Not yet connected** to Supabase, OCR, a paper archive or an AI analysis service. The interface deliberately reports this instead of showing fake results.
-- Chapter list currently defaults to “All chapters”; verified chapter metadata still needs to be imported.
+## Current integration
+- The GitHub Pages frontend and the Supabase `analyzer-api` Edge Function use the same multi-class, multi-subject interface.
+- The Edge Function provides catalog, chapter-list, and verified past-paper report actions.
+- The frontend only displays questions from verified exam-question and paper-source records; it does not fabricate questions, years, answers, or repetition counts.
+- Supabase project: `pnaefpuwfyvnazvjhxfb` (`AI-Past-Paper-Analyzer`).
 
-## Required next integration
-1. Collect permitted Sindh Board past-paper PDFs/images and record their year, class, subject, source URL and page information in `paper_sources`.
-2. Run OCR on scanned papers, retain page references and normalize extracted questions.
-3. Match questions to the correct current textbook chapter and store verified matches with provenance.
-4. Expose read-only verified results through a secure backend/API connected to Supabase.
-5. Keep privileged Supabase keys server-side; never commit service-role keys or secrets to this repository.
+## Current data limitations (checked 2026-12-08)
+- `paper_sources`: 4 Class 11 English sources (2023–2026), all marked verified.
+- `exam_questions`: 75 verified Class 11 English question records.
+- `textbook_chapters`: 90 verified chapter records across Class 11 English, Class 11 Islamiat, Class 11 Maths, and Class 12 Islamiat.
+- `textbook_content`: 423 Class 11 Maths pages from `Math XI.pdf`; none are verified yet. Some scanned pages still require OCR/transcription and review.
+- `pdf_documents`: 0 records. The database currently stores extracted page content and metadata, not registered full-PDF uploads in this table.
+- No Maths past-paper sources or Maths exam-question records are currently present, so the analyzer cannot truthfully show Maths past-paper important/repeated questions yet.
+- The available English source register covers selected visible year-labelled pages for 2023–2026 from a 34-page scan. It is not a complete ten-year distribution.
 
-## Important syllabus rule
-The new Class 11 and Class 12 Computer Science textbooks have changed. Do not match old Computer Science papers to the new syllabus. Until the relevant 2027 paper is added, label any questions from the new textbook as **textbook-based study questions**, not verified past-paper predictions. After that class's 2027 paper is added, switch that class to actual-paper analysis only.
+## Analysis rules
+1. Keep model papers separate from past-paper questions.
+2. Match questions to textbook chapters only when supported by source evidence.
+3. Count a repeated question once in the unique-question list and show all distinct verified years in its year list.
+4. Do not label textbook-only content as verified past-paper questions.
+5. Do not mark unreviewed OCR content as verified.
 
-## Run
-Open `index.html` in a browser. This is a front-end starter, not a functioning past-paper analysis engine.
+## Next work
+1. Review and verify the existing Maths textbook page content.
+2. Add the actual Maths past-paper source scans and extract/verify their questions before generating Maths importance and repetition reports.
+3. Import the complete Class 11 English textbook PDF and map all pages, sections, units, exercises, poems, and play content.
