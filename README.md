@@ -55,3 +55,7 @@ The analyzer excludes verified source records whose `paper_sources.source_title`
 ## Textbook solutions in the Maths report
 
 The Class 11 Maths textbook candidate records now support `solution_text` and `solution_status`. The analyzer fetches these fields and displays worked answers beneath textbook candidates where a solution has been checked. Two readable textbook items currently have solutions: the powers-of-`i` identity from printed page 7 and the skew-Hermitian diagonal MCQ from printed page 71. These remain textbook questions, not year-wise past-paper matches. The full book OCR is still incomplete; 24 of 423 page records currently have usable text.
+
+## Maths annual-paper source queue (2021–2024)
+
+Eight external annual-paper links have been added to `paper_sources` as `pending`: objective and subjective papers for 2021, 2022, 2023, and 2024. They are listed as source leads only; they are not counted as verified papers and no questions or years are reported from them until each PDF is opened, checked for board/class/subject/session, and its questions are extracted and reviewed. Model-paper links are not included. The analyzer API now returns pending source links separately and displays them in the empty-state report, while the verified-question query remains restricted to verified source records.
