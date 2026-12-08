@@ -37,3 +37,13 @@ Class 11 Maths uses a separate pattern-matching path. It groups questions only w
 
 Only rows linked to verified actual past-paper sources and marked verified are eligible for the report. Model papers are excluded. A pattern is not promoted as a verified repeated-year question unless the source rows provide the years. The current accessible Ten Years scan is incomplete: its contents list Maths past-paper pages 316–340 and year-distribution pages 368–383, but the stored 34-page scan does not contain those pages. The 2025/2026 Maths scan is explicitly labelled Model Papers and is not used as past-paper evidence.
 
+
+
+## Maths textbook candidate workflow
+
+The Maths report now has a separate textbook-candidate display. It reads extracted Class 11 textbook question candidates from `textbook_questions` and displays them chapter-wise as unverified candidates while waiting for actual year-wise exam-question records. These candidates are not counted as past-paper appearances or assigned exam years.
+
+When verified Maths paper questions are present, the analyzer compares mathematical-method tags and number/variable-normalized structures. If a paper question has no chapter assigned, it can compare against textbook question candidates to suggest a chapter. A suggested chapter is not treated as verified until the source question and chapter are checked.
+
+Current Class 11 Maths database status: 423 textbook page records; 24 pages have usable extracted text; 5 textbook question candidates are stored (all unverified); 0 year-wise Maths paper-question records are imported. Therefore no year-wise Maths importance ranking can yet be asserted.
+
