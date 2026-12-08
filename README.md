@@ -45,5 +45,5 @@ The Maths report now has a separate textbook-candidate display. It reads extract
 
 When verified Maths paper questions are present, the analyzer compares mathematical-method tags and number/variable-normalized structures. If a paper question has no chapter assigned, it can compare against textbook question candidates to suggest a chapter. A suggested chapter is not treated as verified until the source question and chapter are checked.
 
-Current Class 11 Maths database status: 423 textbook page records; 24 pages have usable extracted text; 5 textbook question candidates are stored (all unverified); 0 year-wise Maths paper-question records are imported. Therefore no year-wise Maths importance ranking can yet be asserted.
+Current Class 11 Maths database status: 423 textbook page records; 24 pages have usable extracted text; 6 textbook question candidates are stored (all unverified); 0 year-wise Maths paper-question records are imported. Therefore no year-wise Maths importance ranking can yet be asserted.
 
