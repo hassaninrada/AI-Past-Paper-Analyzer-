@@ -29,3 +29,11 @@ Responsive multi-class frontend and Supabase Edge Function for Classes 9–12. B
 1. Review and verify the existing Maths textbook page content.
 2. Add the actual Maths past-paper source scans and extract/verify their questions before generating Maths importance and repetition reports.
 3. Import the complete Class 11 English textbook PDF and map all pages, sections, units, exercises, poems, and play content.
+
+
+## Mathematics question matching
+
+Class 11 Maths uses a separate pattern-matching path. It groups questions only within the same textbook chapter, compares mathematical-method cues and a normalized question structure, and replaces ordinary coefficient values and variable names before similarity matching. This is intended to recognize the same mathematical exercise pattern when numbers or variable letters change. It does not treat exact wording or exact numeric equality as the only repetition test.
+
+Only rows linked to verified actual past-paper sources and marked verified are eligible for the report. Model papers are excluded. A pattern is not promoted as a verified repeated-year question unless the source rows provide the years. The current accessible Ten Years scan is incomplete: its contents list Maths past-paper pages 316–340 and year-distribution pages 368–383, but the stored 34-page scan does not contain those pages. The 2025/2026 Maths scan is explicitly labelled Model Papers and is not used as past-paper evidence.
+
