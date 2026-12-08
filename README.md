@@ -47,3 +47,7 @@ When verified Maths paper questions are present, the analyzer compares mathemati
 
 Current Class 11 Maths database status: 423 textbook page records; 24 pages have usable extracted text; 6 textbook question candidates are stored (all unverified); 0 year-wise Maths paper-question records are imported. Therefore no year-wise Maths importance ranking can yet be asserted.
 
+
+## Model-paper exclusion
+
+The analyzer excludes verified source records whose `paper_sources.source_title` contains “model” from past-paper question results and source counts. The uploaded 24-page Mathematics scan is explicitly headed “MODEL PAPERS XI” and is not used as a past-paper source. The 34-page ten-year book scan contains only its opening pages; its contents list Mathematics past-paper pages 316–340 and Mathematics year-question distribution pages 368–383, which are not present in that scan. Current Class 11 Maths counts remain 6 unverified textbook candidates, 0 exam-question records, and 0 Maths paper-source records.
