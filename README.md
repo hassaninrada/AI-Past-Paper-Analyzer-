@@ -10,7 +10,7 @@ Responsive multi-class frontend and Supabase Edge Function for Classes 9–12. B
 
 ## Current data limitations (checked 2026-12-08)
 - `paper_sources`: 4 Class 11 English sources (2023–2026), all marked verified.
-- `exam_questions`: 75 verified Class 11 English question records.
+- `exam_questions`: 75 verified Class 11 English records; current normalized grouping produces 70 unique question groups. Repeated wording/options variants are retained in the report rather than silently discarded.
 - `textbook_chapters`: 90 verified chapter records across Class 11 English, Class 11 Islamiat, Class 11 Maths, and Class 12 Islamiat.
 - `textbook_content`: 423 Class 11 Maths pages from `Math XI.pdf`; none are verified yet. Some scanned pages still require OCR/transcription and review.
 - `pdf_documents`: 0 records. The database currently stores extracted page content and metadata, not registered full-PDF uploads in this table.
@@ -20,9 +20,10 @@ Responsive multi-class frontend and Supabase Edge Function for Classes 9–12. B
 ## Analysis rules
 1. Keep model papers separate from past-paper questions.
 2. Match questions to textbook chapters only when supported by source evidence.
-3. Count a repeated question once in the unique-question list and show all distinct verified years in its year list.
-4. Do not label textbook-only content as verified past-paper questions.
-5. Do not mark unreviewed OCR content as verified.
+3. Count a repeated question once in the unique-question list, show all distinct verified years, and preserve alternate recorded wording/options for review.
+4. Display repeat status separately from question importance; do not call a one-year question “repeated.”
+5. Do not label textbook-only content as verified past-paper questions.
+6. Do not mark unreviewed OCR content as verified.
 
 ## Next work
 1. Review and verify the existing Maths textbook page content.
