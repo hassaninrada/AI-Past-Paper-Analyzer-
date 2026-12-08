@@ -12,15 +12,15 @@ Responsive multi-class frontend and Supabase Edge Function for Classes 9–12. B
 - `paper_sources`: 4 Class 11 English sources (2023–2026), all marked verified.
 - `exam_questions`: 75 verified Class 11 English records; current normalized grouping produces 70 unique question groups. Repeated wording/options variants are retained in the report rather than silently discarded.
 - `textbook_chapters`: 90 verified chapter records across Class 11 English, Class 11 Islamiat, Class 11 Maths, and Class 12 Islamiat.
-- `textbook_content`: 423 Class 11 Maths pages from `Math XI.pdf`; none are verified yet. Some scanned pages still require OCR/transcription and review.
-- `pdf_documents`: 0 records. The database currently stores extracted page content and metadata, not registered full-PDF uploads in this table.
+- `textbook_content`: 423 Class 11 Maths page records from `Math XI.pdf`; 387 pages are now mapped to the 12 textbook units using the book's page ranges. None of the 423 page records are verified yet; 17 pages still have OCR/transcription placeholders (14 of those are already assigned to a unit).
+- `pdf_documents`: 0 records. The database currently stores extracted page content and metadata, not registered full-PDF uploads in this table. A newly found 24-page Class XI Mathematics 2026 model-paper scan is kept out of past-paper counts because it is explicitly a model paper.
 - No Maths past-paper sources or Maths exam-question records are currently present, so the analyzer cannot truthfully show Maths past-paper important/repeated questions yet.
 - The available English source register covers selected visible year-labelled pages for 2023–2026 from a 34-page scan. It is not a complete ten-year distribution.
 
 ## Analysis rules
 1. Keep model papers separate from past-paper questions.
 2. Match questions to textbook chapters only when supported by source evidence.
-3. Count a repeated question once in the unique-question list, show all distinct verified years, and preserve alternate recorded wording/options for review.
+3. Count a repeated question once in the unique-question list, show all distinct verified years, and preserve alternate recorded wording/options for review. The report now separately tracks raw question-paper record appearances and distinct source papers, so repeated-year labels do not get mistaken for raw appearances.
 4. Display repeat status separately from question importance; do not call a one-year question “repeated.”
 5. Do not label textbook-only content as verified past-paper questions.
 6. Do not mark unreviewed OCR content as verified.
